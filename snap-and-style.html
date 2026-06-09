@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Snap & Style — Premium Unisex Hair Studio | Jalandhar, Punjab</title>
+<meta name="description" content="Snap & Style — Jalandhar's premier luxury unisex hair studio. Expert cuts, colors, and styling. Book your appointment today at Dakoha, Rama Mandi."/>
+<meta name="keywords" content="hair salon Jalandhar, best salon Punjab, hair cut Dakoha, Snap Style salon, unisex hair studio Jalandhar"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gold:#c9a96e;--gold-l:#e8d5a3;--gold-d:#a07840;
+  --bg:#0a0804;--bg2:#110e09;--bg3:#1a1410;
+  --text:#f5f0e8;--text-dim:#a89880;--text-mut:#6b5d4f;
+  --surf:rgba(201,169,110,0.07);--surf2:rgba(201,169,110,0.12);
+  --bdr:rgba(201,169,110,0.18);--nav-h:72px;
+  --fd:'Cormorant Garamond',serif;--fb:'Inter',sans-serif;
+}
+[data-theme=light]{--bg:#faf8f4;--bg2:#f2ede4;--bg3:#e8e0d2;--text:#1a1208;--text-dim:#5c4a30;--text-mut:#9c8060;--surf:rgba(160,120,64,0.08);--surf2:rgba(160,120,64,0.14);--bdr:rgba(160,120,64,0.22)}
+[data-theme=warm]{--bg:#1c120a;--bg2:#231608;--bg3:#2e1e0e;--text:#fdf0dc;--text-dim:#d4a870;--text-mut:#8c6840;--surf:rgba(220,168,80,0.09);--surf2:rgba(220,168,80,0.15);--bdr:rgba(220,168,80,0.22);--gold:#e8b84a;--gold-l:#f5d88a}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden;transition:background .4s,color .4s;cursor:none}
+a{cursor:none}
+
+/* CURSOR */
+#cur{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s,height .15s}
+#cur-r{position:fixed;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:.55;transition:none}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;width:100%;height:var(--nav-h);z-index:1000;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-color .4s}
+#nav.scrolled{background:rgba(10,8,4,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr)}
+[data-theme=light] #nav.scrolled{background:rgba(250,248,244,.93)}
+[data-theme=warm] #nav.scrolled{background:rgba(28,18,10,.93)}
+.nav-logo{font-family:var(--fd);font-size:1.65rem;font-weight:300;letter-spacing:.08em;color:var(--gold);text-decoration:none}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:color .25s}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:.9rem}
+.theme-sw{display:flex;background:var(--surf);border:1px solid var(--bdr);border-radius:20px;padding:3px}
+.t-btn{background:none;border:none;cursor:pointer;padding:5px 11px;border-radius:16px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mut);transition:all .2s;font-family:var(--fb)}
+.t-btn.on{background:var(--gold);color:var(--bg)}
+.btn-nav{background:var(--gold);color:var(--bg);border:none;padding:10px 22px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:var(--fb);transition:background .25s,transform .2s;white-space:nowrap}
+.btn-nav:hover{background:var(--gold-l);transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hbg span{display:block;width:24px;height:1px;background:var(--text);transition:all .3s}
+
+/* HERO */
+#hero{position:relative;height:100dvh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#hc{position:absolute;inset:0;z-index:0}
+.h-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,4,.25) 0%,rgba(10,8,4,.45) 55%,var(--bg) 100%);z-index:1}
+.h-cnt{position:relative;z-index:2;text-align:center;padding:0 2rem}
+.h-eye{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;animation:fu 1s .3s forwards}
+.h-ttl{font-family:var(--fd);font-size:clamp(3.2rem,9vw,8rem);font-weight:300;line-height:.95;color:var(--text);margin-bottom:1rem;opacity:0;animation:fu 1s .5s forwards}
+.h-ttl em{font-style:italic;color:var(--gold)}
+.h-sub{font-size:clamp(.85rem,1.5vw,1rem);color:var(--text-dim);max-width:480px;margin:0 auto 2.5rem;line-height:1.75;opacity:0;animation:fu 1s .7s forwards}
+.h-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fu 1s .9s forwards}
+.btn-p{background:var(--gold);color:var(--bg);border:none;padding:14px 32px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:var(--fb);text-decoration:none;display:inline-block;transition:background .25s,transform .2s,box-shadow .2s}
+.btn-p:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,169,110,.3)}
+.btn-s{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:14px 32px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:var(--fb);text-decoration:none;display:inline-block;transition:all .25s}
+.btn-s:hover{background:var(--gold);color:var(--bg);transform:translateY(-2px)}
+.scroll-ind{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fi .8s 1.4s forwards}
+.s-line{width:1px;height:48px;background:linear-gradient(180deg,var(--gold),transparent);animation:sp 2s infinite}
+.s-txt{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--text-mut)}
+
+/* SECTIONS */
+section{padding:100px 5vw}
+.s-lbl{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;display:block}
+.s-ttl{font-family:var(--fd);font-size:clamp(2rem,5vw,3.8rem);font-weight:300;line-height:1.1;margin-bottom:1.4rem}
+.s-ttl em{font-style:italic;color:var(--gold)}
+.divid{width:56px;height:1px;background:var(--gold);margin:1.4rem 0}
+
+/* REELS SECTION */
+#reels{background:var(--bg2);padding:80px 5vw}
+.reels-hd{text-align:center;margin-bottom:3rem}
+.reels-hd .s-ttl{margin-bottom:.5rem}
+.reels-hd p{color:var(--text-mut);font-size:.88rem}
+.reels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:960px;margin:0 auto}
+.reel-card{position:relative;border-radius:0;overflow:hidden;background:var(--bg3);border:1px solid var(--bdr);transition:transform .3s,border-color .3s}
+.reel-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.reel-frame-wrap{position:relative;width:100%;padding-top:177.78%}
+.reel-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+
+/* ABOUT */
+#about{background:var(--bg)}
+.about-g{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1100px;margin:0 auto}
+.a-img-w{position:relative}
+.a-img-f{width:100%;aspect-ratio:3/4;background:var(--bg3);overflow:hidden}
+.a-img-f img{width:100%;height:100%;object-fit:cover}
+.a-acc{position:absolute;bottom:-18px;right:-18px;width:100px;height:100px;border:1px solid var(--gold)}
+.a-badge{position:absolute;top:1.5rem;left:-1.5rem;background:var(--gold);color:var(--bg);padding:10px 18px}
+.a-badge .n{font-family:var(--fd);font-size:2.2rem;font-weight:600;line-height:1}
+.a-badge .l{font-size:.6rem;font-family:var(--fb);letter-spacing:.15em;text-transform:uppercase}
+.a-txt p{color:var(--text-dim);line-height:1.8;margin-bottom:1rem;font-size:.92rem}
+.a-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--bdr)}
+.st-n{font-family:var(--fd);font-size:2.4rem;font-weight:300;color:var(--gold)}
+.st-l{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mut);margin-top:3px}
+
+/* SERVICES */
+#services{background:var(--bg2)}
+.sv-hd{text-align:center;max-width:580px;margin:0 auto 3.5rem}
+.sv-hd p{color:var(--text-mut);font-size:.9rem;line-height:1.7}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr);max-width:1200px;margin:0 auto}
+.sv-card{background:var(--bg2);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .3s}
+.sv-card::before{content:'';position:absolute;inset:0;background:var(--surf);opacity:0;transition:opacity .3s}
+.sv-card:hover{background:var(--bg3)}
+.sv-card:hover::before{opacity:1}
+.sv-n{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--fd);font-size:3rem;font-weight:300;color:var(--bdr);line-height:1;transition:color .3s}
+.sv-card:hover .sv-n{color:var(--surf2)}
+.sv-ico{width:44px;height:44px;margin-bottom:1.3rem;opacity:.75}
+.sv-card h3{font-family:var(--fd);font-size:1.45rem;font-weight:400;margin-bottom:.7rem}
+.sv-card p{color:var(--text-mut);font-size:.83rem;line-height:1.7}
+.sv-pr{margin-top:1.1rem;font-size:.76rem;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg)}
+.ts-hd{text-align:center;max-width:500px;margin:0 auto 3.5rem}
+.ts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+.ts-card{background:var(--bg2);border:1px solid var(--bdr);padding:2rem;position:relative;transition:border-color .3s}
+.ts-card:hover{border-color:var(--gold)}
+.ts-card::before{content:'\201C';font-family:var(--fd);font-size:5rem;color:var(--gold);opacity:.12;position:absolute;top:-.6rem;left:1.4rem;line-height:1}
+.stars{color:var(--gold);font-size:.88rem;margin-bottom:.9rem;letter-spacing:2px}
+.ts-txt{color:var(--text-dim);font-size:.86rem;line-height:1.78;margin-bottom:1.4rem;font-style:italic}
+.ts-auth{display:flex;align-items:center;gap:.7rem}
+.ts-av{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.05rem;color:var(--bg);font-weight:600;flex-shrink:0}
+.ts-name{font-size:.84rem;font-weight:500}
+.ts-role{font-size:.7rem;color:var(--text-mut);margin-top:2px}
+
+/* BOOKING */
+#booking{background:var(--bg2)}
+.bk-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;max-width:1060px;margin:0 auto;align-items:start}
+.bk-info p{color:var(--text-dim);font-size:.9rem;line-height:1.75;margin-bottom:2rem}
+.bk-perks{display:flex;flex-direction:column;gap:.9rem}
+.perk{display:flex;align-items:center;gap:.7rem;font-size:.84rem;color:var(--text-dim)}
+.p-dot{width:6px;height:6px;background:var(--gold);flex-shrink:0}
+.bk-form{background:var(--bg3);border:1px solid var(--bdr);padding:2.5rem}
+.bk-ftl{font-family:var(--fd);font-size:1.55rem;font-weight:300;margin-bottom:2rem}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.9rem}
+.fg label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mut)}
+.fg input,.fg select,.fg textarea{background:var(--bg2);border:1px solid var(--bdr);color:var(--text);padding:11px 13px;font-size:.86rem;font-family:var(--fb);transition:border-color .25s;outline:none;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg select option{background:var(--bg2)}
+.slots-g{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+.slot{padding:8px 4px;border:1px solid var(--bdr);text-align:center;font-size:.7rem;cursor:pointer;transition:all .2s;color:var(--text-dim);background:var(--bg2)}
+.slot:hover:not(.booked){border-color:var(--gold);color:var(--gold)}
+.slot.sel{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.slot.booked{opacity:.28;cursor:not-allowed;text-decoration:line-through}
+.btn-book{width:100%;background:var(--gold);color:var(--bg);border:none;padding:15px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:var(--fb);margin-top:.9rem;transition:background .25s,transform .2s}
+.btn-book:hover{background:var(--gold-l);transform:translateY(-1px)}
+.bk-ok{display:none;text-align:center;padding:2.5rem 2rem;background:rgba(201,169,110,.08);border:1px solid var(--gold)}
+.bk-ok.show{display:block}
+.bk-ok svg{margin-bottom:1rem}
+.bk-ok h3{font-family:var(--fd);font-size:1.4rem;color:var(--gold);margin-bottom:.6rem}
+.bk-ok p{color:var(--text-dim);font-size:.84rem;line-height:1.6}
+
+/* CONTACT */
+#contact{background:var(--bg)}
+.ct-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;max-width:1100px;margin:0 auto;align-items:start}
+.ct-items{display:flex;flex-direction:column;gap:1.4rem;margin-bottom:2rem}
+.ct-item{display:flex;gap:.9rem;align-items:flex-start}
+.ct-ico{width:40px;height:40px;background:var(--surf);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+.ct-lbl{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-mut);margin-bottom:3px}
+.ct-val{font-size:.88rem;color:var(--text);line-height:1.55}
+.ct-val a{color:var(--text);text-decoration:none;transition:color .2s}
+.ct-val a:hover{color:var(--gold)}
+.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.btn-act{display:flex;align-items:center;gap:.5rem;padding:11px 18px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;font-family:var(--fb);font-weight:500;border:none;cursor:pointer;transition:all .25s}
+.btn-call{background:var(--gold);color:var(--bg)}
+.btn-call:hover{background:var(--gold-l)}
+.btn-dir{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.btn-dir:hover{background:var(--gold);color:var(--bg)}
+.btn-wa2{background:#25d366;color:#fff}
+.btn-wa2:hover{background:#1db954}
+.map-w{height:380px;border:1px solid var(--bdr);overflow:hidden;position:relative}
+.map-w iframe{width:100%;height:100%;border:none;filter:grayscale(40%) contrast(1.1)}
+
+/* SOCIAL */
+#social{background:var(--bg2);padding:60px 5vw;text-align:center}
+.soc-ttl{font-family:var(--fd);font-size:2rem;font-weight:300;margin-bottom:.5rem}
+.soc-sub{color:var(--text-mut);font-size:.84rem;margin-bottom:2rem}
+.soc-btns{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+.soc-btn{display:flex;align-items:center;gap:.6rem;padding:12px 22px;border:1px solid var(--bdr);background:var(--surf);color:var(--text);text-decoration:none;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;transition:all .25s}
+.soc-btn:hover{border-color:var(--gold);color:var(--gold)}
+.soc-btn img{width:19px;height:19px;object-fit:contain}
+
+/* FLOATS */
+#floats{position:fixed;bottom:1.5rem;right:1.5rem;display:flex;flex-direction:column;align-items:flex-end;gap:.75rem;z-index:4998}
+.fab{width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s,box-shadow .25s;box-shadow:0 4px 20px rgba(0,0,0,.45)}
+.fab-ai{background:var(--gold);color:var(--bg)}
+.fab-ai:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(201,169,110,.5)}
+.fab-wa{background:#25d366}
+.fab-wa:hover{transform:scale(1.1)}
+.fab-wa img{width:26px;height:26px}
+
+/* CHAT */
+#chat-w{position:fixed;bottom:7.5rem;right:1.5rem;width:330px;max-height:490px;background:var(--bg2);border:1px solid var(--bdr);z-index:4999;display:none;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.65);transition:opacity .2s}
+#chat-w.open{display:flex}
+.ch-hd{background:var(--gold);color:var(--bg);padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
+.ch-hd h4{font-family:var(--fd);font-size:1.1rem;font-weight:400}
+.ch-hd small{font-size:.66rem;opacity:.75}
+.ch-x{background:none;border:none;color:var(--bg);cursor:pointer;font-size:1.1rem;opacity:.7;line-height:1}
+.ch-x:hover{opacity:1}
+.ch-msgs{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.7rem;max-height:280px}
+.cm{max-width:86%;padding:9px 13px;font-size:.81rem;line-height:1.5}
+.cm.bot{background:var(--surf);border:1px solid var(--bdr);align-self:flex-start;color:var(--text)}
+.cm.user{background:var(--gold);color:var(--bg);align-self:flex-end}
+.cm.think{opacity:.55}
+.ch-inp{display:flex;border-top:1px solid var(--bdr)}
+.ch-inp input{flex:1;background:var(--bg3);border:none;padding:11px 13px;color:var(--text);font-size:.81rem;outline:none;font-family:var(--fb)}
+.ch-snd{background:var(--gold);border:none;color:var(--bg);padding:0 14px;cursor:pointer;font-size:.95rem}
+.ch-snd:hover{background:var(--gold-l)}
+.ch-ctas{display:flex;gap:.45rem;padding:.65rem .9rem;border-top:1px solid var(--bdr)}
+.ch-c{flex:1;padding:7px;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;border:none;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.35rem;font-family:var(--fb);font-weight:500;transition:opacity .2s}
+.ch-c:hover{opacity:.82}
+.ccc{background:var(--gold);color:var(--bg)}
+.ccw{background:#25d366;color:#fff}
+.ccs{background:var(--bg3);color:var(--text);border:1px solid var(--bdr)}
+
+/* ADMIN */
+#adm-tog{position:fixed;bottom:1.5rem;left:1.5rem;z-index:3000;background:var(--bg3);border:1px solid var(--bdr);color:var(--text-mut);padding:7px 13px;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:var(--fb);transition:all .25s}
+#adm-tog:hover{border-color:var(--gold);color:var(--gold)}
+#adm-pan{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center}
+#adm-pan.open{display:flex}
+.adm-box{background:var(--bg2);border:1px solid var(--bdr);width:min(92vw,880px);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.adm-hd{background:var(--bg3);padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bdr)}
+.adm-hd h3{font-family:var(--fd);font-size:1.3rem;font-weight:300;color:var(--gold)}
+.adm-x{background:none;border:none;color:var(--text-mut);cursor:pointer;font-size:1.3rem}
+.adm-body{padding:1.5rem;overflow-y:auto;flex:1}
+.adm-login{display:flex;flex-direction:column;gap:1rem;max-width:280px;margin:0 auto;padding:2rem}
+.adm-login input{background:var(--bg3);border:1px solid var(--bdr);color:var(--text);padding:11px;font-size:.86rem;font-family:var(--fb);outline:none}
+.adm-login input:focus{border-color:var(--gold)}
+.adm-login button{background:var(--gold);color:var(--bg);border:none;padding:11px;cursor:pointer;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-family:var(--fb)}
+.adm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.adm-st{background:var(--bg3);border:1px solid var(--bdr);padding:1.2rem;text-align:center}
+.adm-st .n{font-family:var(--fd);font-size:2rem;color:var(--gold)}
+.adm-st .l{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mut);margin-top:3px}
+.bk-tbl{width:100%;border-collapse:collapse;font-size:.79rem}
+.bk-tbl th{padding:9px 13px;text-align:left;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mut);border-bottom:1px solid var(--bdr)}
+.bk-tbl td{padding:11px 13px;border-bottom:1px solid var(--surf);color:var(--text-dim)}
+.bk-tbl tr:hover td{background:var(--surf);color:var(--text)}
+.sb{padding:3px 10px;font-size:.63rem;letter-spacing:.07em;text-transform:uppercase;display:inline-block}
+.sc{background:rgba(201,169,110,.13);color:var(--gold);border:1px solid rgba(201,169,110,.28)}
+
+/* FOOTER */
+footer{background:var(--bg3);border-top:1px solid var(--bdr);padding:60px 5vw 28px}
+.ft-g{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4rem;margin-bottom:3rem}
+.ft-logo{font-family:var(--fd);font-size:2rem;font-weight:300;color:var(--gold);display:block;margin-bottom:.9rem}
+.ft-brand p{color:var(--text-mut);font-size:.8rem;line-height:1.7;max-width:250px}
+.ft-col h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.ft-col ul li a{color:var(--text-mut);text-decoration:none;font-size:.8rem;transition:color .2s}
+.ft-col ul li a:hover{color:var(--gold)}
+.ft-col address{font-style:normal;color:var(--text-mut);font-size:.8rem;line-height:1.78}
+.ft-bot{border-top:1px solid var(--bdr);padding-top:1.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.ft-bot p{color:var(--text-mut);font-size:.73rem}
+.ft-bot span{color:var(--gold)}
+
+/* ANIMATIONS */
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes sp{0%,100%{opacity:1}50%{opacity:.3}}
+.rev{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s ease}
+.rev.vis{opacity:1;transform:none}
+.rev-l{opacity:0;transform:translateX(-38px);transition:opacity .8s ease,transform .8s ease}
+.rev-l.vis{opacity:1;transform:none}
+.rev-r{opacity:0;transform:translateX(38px);transition:opacity .8s ease,transform .8s ease}
+.rev-r.vis{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .sv-grid{grid-template-columns:repeat(2,1fr)}
+  .ts-grid{grid-template-columns:1fr}
+  .reels-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--bdr);flex-direction:column;padding:1.8rem;gap:1.4rem;z-index:999}
+  .nav-links.open{display:flex}
+  .hbg{display:flex}
+  .btn-nav{display:none}
+  .theme-sw{display:none}
+  .about-g,.bk-wrap,.ct-grid,.ft-g{grid-template-columns:1fr}
+  .a-badge{left:0;top:auto;bottom:-1.5rem}
+  .fr{grid-template-columns:1fr}
+  .slots-g{grid-template-columns:repeat(3,1fr)}
+  #chat-w{width:calc(100vw - 3rem)}
+  .adm-stats{grid-template-columns:1fr 1fr}
+  .reels-grid{grid-template-columns:1fr}
+  .sv-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.rev-l,.rev-r{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body data-theme="dark">
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Snap<em style="font-style:italic;color:var(--gold)">&</em>Style</a>
+  <div class="nav-links" id="nav-links">
+    <a href="#about" onclick="document.getElementById('nav-links').classList.remove('open')">About</a>
+    <a href="#reels" onclick="document.getElementById('nav-links').classList.remove('open')">Reels</a>
+    <a href="#services" onclick="document.getElementById('nav-links').classList.remove('open')">Services</a>
+    <a href="#booking" onclick="document.getElementById('nav-links').classList.remove('open')">Book</a>
+    <a href="#testimonials" onclick="document.getElementById('nav-links').classList.remove('open')">Reviews</a>
+    <a href="#contact" onclick="document.getElementById('nav-links').classList.remove('open')">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="theme-sw">
+      <button class="t-btn on" data-t="dark">Dark</button>
+      <button class="t-btn" data-t="light">Light</button>
+      <button class="t-btn" data-t="warm">Warm</button>
+    </div>
+    <button class="btn-nav" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+    <button class="hbg" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <canvas id="hc"></canvas>
+  <div class="h-ov"></div>
+  <div class="h-cnt">
+    <p class="h-eye">Jalandhar's Premier Unisex Hair Studio</p>
+    <h1 class="h-ttl">Snap <em>&</em><br>Style</h1>
+    <p class="h-sub">Where artistry meets transformation. Experience premium hair care that elevates your confidence and defines your identity.</p>
+    <div class="h-ctas">
+      <a href="#booking" class="btn-p">Book Appointment</a>
+      <a href="tel:+918427497391" class="btn-s">Call Now</a>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <span class="s-txt">Scroll</span>
+    <div class="s-line"></div>
+  </div>
+</section>
+
+<!-- ═══ REELS ═══ -->
+<section id="reels">
+  <div class="reels-hd rev">
+    <span class="s-lbl" style="display:block;text-align:center">Our Work</span>
+    <h2 class="s-ttl">Watch the <em>Magic</em></h2>
+    <p>Real transformations by our master stylists. Follow us for daily inspiration.</p>
+  </div>
+  <div class="reels-grid">
+    <div class="reel-card rev">
+      <div class="reel-frame-wrap">
+        <iframe src="https://www.instagram.com/reel/DO8uNn6iJGX/embed/captioned/" allowfullscreen scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+      </div>
+    </div>
+    <div class="reel-card rev">
+      <div class="reel-frame-wrap">
+        <iframe src="https://www.instagram.com/reel/DOok5sqkwXQ/embed/captioned/" allowfullscreen scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+      </div>
+    </div>
+    <div class="reel-card rev">
+      <div class="reel-frame-wrap">
+        <iframe src="https://www.instagram.com/reel/DZFe1YzBstk/embed/captioned/" allowfullscreen scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-g">
+    <div class="a-img-w rev-l">
+      <div class="a-img-f">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="Snap & Style Salon Interior" loading="lazy"/>
+      </div>
+      <div class="a-acc"></div>
+      <div class="a-badge"><div class="n">5★</div><div class="l">Rated</div></div>
+    </div>
+    <div class="a-txt rev-r">
+      <span class="s-lbl">About Us</span>
+      <h2 class="s-ttl">Where Every Cut<br>Tells a <em>Story</em></h2>
+      <div class="divid"></div>
+      <p>Nestled in the heart of Dakoha, Snap & Style is Jalandhar's destination for premium hair artistry. We believe your hair is your most personal canvas — and we treat it with the respect it deserves.</p>
+      <p>Our master stylists bring years of expertise in global cutting techniques, fashion-forward coloring, and personalized styling. Every client receives undivided attention and a bespoke experience tailored to their unique features and lifestyle.</p>
+      <p>From the first consultation to the final reveal, we're committed to one thing: making you feel extraordinary.</p>
+      <div class="a-stats">
+        <div><div class="st-n" data-count="500">0</div><div class="st-l">Happy Clients</div></div>
+        <div><div class="st-n" data-count="5">0</div><div class="st-l">Years of Excellence</div></div>
+        <div><div class="st-n" data-count="30">0</div><div class="st-l">Services Offered</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="sv-hd rev">
+    <span class="s-lbl" style="display:block;text-align:center">What We Offer</span>
+    <h2 class="s-ttl">Signature <em>Services</em></h2>
+    <div class="divid" style="margin:1.3rem auto"></div>
+    <p>Every service is crafted with precision and care, using only premium products that nourish and protect your hair.</p>
+  </div>
+  <div class="sv-grid">
+    <div class="sv-card rev">
+      <svg class="sv-ico" viewBox="0 0 48 48" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="24" cy="18" r="10"/><path d="M20 26 L17 44 M28 26 L31 44"/></svg>
+      <span class="sv-n">01</span>
+      <h3>Precision Haircut</h3>
+      <p>From classic cuts to avant-garde styles — our stylists sculpt each cut to complement your facial structure and lifestyle.</p>
+      <p class="sv-pr">Starting ₹200 onwards</p>
+    </div>
+    <div class="sv-card rev">
+      <svg class="sv-ico" viewBox="0 0 48 48" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="24" cy="24" r="12"/><path d="M24 12V8 M24 40V36 M12 24H8 M40 24H36 M16 16L13 13 M35 35L32 32 M32 16L35 13 M16 32L13 35"/></svg>
+      <span class="sv-n">02</span>
+      <h3>Hair Coloring</h3>
+      <p>Global color, highlights, balayage, ombre — premium ammonia-free formulas delivering stunning results.</p>
+      <p class="sv-pr">Starting ₹800 onwards</p>
+    </div>
+    <div class="sv-card rev">
+      <svg class="sv-ico" viewBox="0 0 48 48" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M8 20 Q24 10 40 20 Q24 30 8 20Z"/><path d="M12 30 Q24 20 36 30 Q24 40 12 30Z"/></svg>
+      <span class="sv-n">03</span>
+      <h3>Hair Smoothening</h3>
+      <p>Advanced keratin and rebonding treatments that transform frizzy hair into silky-smooth perfection lasting months.</p>
+      <p class="sv-pr">Starting ₹1500 onwards</p>
+    </div>
+    <div class="sv-card rev">
+      <svg class="sv-ico" viewBox="0 0 48 48" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M24 6L28 17L40 17L30 24L34 36L24 28L14 36L18 24L8 17L20 17Z"/></svg>
+      <span class="sv-n">04</span>
+      <h3>Bridal & Occasion</h3>
+      <p>Look extraordinary on your most important day. Trial sessions, expert consultation, and flawless execution.</p>
+      <p class="sv-pr">Starting ₹3000 onwards</p>
+    </div>
+    <div class="sv-card rev">
+      <svg class="sv-ico" viewBox="0 0 48 48" fill="none" stroke="var(--gold)" stroke-width="1.5"><rect x="10" y="14" width="28" height="24" rx="2"/><path d="M18 14V10 M30 14V10 M10 24H38"/></svg>
+      <span class="sv-n">05</span>
+      <h3>Deep Conditioning & Spa</h3>
+      <p>Intensive hair spa with hot oil massage, deep conditioning masks, and scalp therapy for ultimate restoration.</p>
+      <p class="sv-pr">Starting ₹500 onwards</p>
+    </div>
+    <div class="sv-card rev">
+      <svg class="sv-ico" viewBox="0 0 48 48" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M14 36L24 12L34 36 M19 28H29"/></svg>
+      <span class="sv-n">06</span>
+      <h3>Hair Extensions</h3>
+      <p>Add instant length and volume with our premium quality extensions — natural-looking and virtually undetectable.</p>
+      <p class="sv-pr">Starting ₹2000 onwards</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="ts-hd rev">
+    <span class="s-lbl" style="display:block;text-align:center">Client Stories</span>
+    <h2 class="s-ttl">What Our <em>Clients</em> Say</h2>
+    <div class="divid" style="margin:1.3rem auto"></div>
+  </div>
+  <div class="ts-grid">
+    <div class="ts-card rev">
+      <div class="stars">★★★★★</div>
+      <p class="ts-txt">I've been to many salons in Jalandhar but Snap & Style is on another level. My balayage came out exactly like my reference photo. Professional staff, clean salon — they actually listen!</p>
+      <div class="ts-auth"><div class="ts-av">P</div><div><div class="ts-name">Priya Sharma</div><div class="ts-role">Regular Client · Jalandhar</div></div></div>
+    </div>
+    <div class="ts-card rev">
+      <div class="stars">★★★★★</div>
+      <p class="ts-txt">Got my bridal hair done here and I couldn't be happier. They did a trial the week before and adjusted everything perfectly. On the wedding day my hair looked amazing for 12+ hours!</p>
+      <div class="ts-auth"><div class="ts-av">R</div><div><div class="ts-name">Raveena Kapoor</div><div class="ts-role">Bridal Client · Phagwara</div></div></div>
+    </div>
+    <div class="ts-card rev">
+      <div class="stars">★★★★★</div>
+      <p class="ts-txt">The hair spa here is absolutely divine. My damaged hair transformed after just one session. Staff is warm, hygiene is top class, and the products they use are clearly premium quality.</p>
+      <div class="ts-auth"><div class="ts-av">M</div><div><div class="ts-name">Manpreet Kaur</div><div class="ts-role">Monthly Client · Jalandhar</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKING ═══ -->
+<section id="booking">
+  <div class="bk-wrap">
+    <div class="bk-info rev-l">
+      <span class="s-lbl">Reserve Your Chair</span>
+      <h2 class="s-ttl">Book Your <em>Appointment</em></h2>
+      <div class="divid"></div>
+      <p>Skip the wait. Book your slot in advance and walk in to a stylist ready exclusively for you. Select your preferred service, date, and time — confirmation sent instantly via WhatsApp.</p>
+      <div class="bk-perks">
+        <div class="perk"><div class="p-dot"></div>Instant WhatsApp confirmation</div>
+        <div class="perk"><div class="p-dot"></div>No waiting — your stylist is ready for you</div>
+        <div class="perk"><div class="p-dot"></div>Free consultation included</div>
+        <div class="perk"><div class="p-dot"></div>Easy rescheduling, no hassle</div>
+        <div class="perk"><div class="p-dot"></div>Reminder 2 hours before your slot</div>
+      </div>
+    </div>
+    <div class="rev-r">
+      <div class="bk-form" id="bk-form-w">
+        <h3 class="bk-ftl">Schedule Your Visit</h3>
+        <div class="fr">
+          <div class="fg"><label>Full Name</label><input type="text" id="bk-name" placeholder="Your name"/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" id="bk-ph" placeholder="+91 XXXXX XXXXX"/></div>
+        </div>
+        <div class="fg">
+          <label>Service Required</label>
+          <select id="bk-svc">
+            <option value="">Select a service...</option>
+            <option>Precision Haircut</option>
+            <option>Hair Coloring</option>
+            <option>Hair Smoothening / Keratin</option>
+            <option>Bridal &amp; Special Occasion</option>
+            <option>Deep Conditioning &amp; Spa</option>
+            <option>Hair Extensions</option>
+            <option>Blowout &amp; Styling</option>
+            <option>Scalp Treatment</option>
+          </select>
+        </div>
+        <div class="fg"><label>Select Date</label><input type="date" id="bk-dt"/></div>
+        <div class="fg">
+          <label>Select Time Slot</label>
+          <div class="slots-g" id="slots-g"></div>
+        </div>
+        <div class="fg"><label>Special Requests (optional)</label><textarea id="bk-note" rows="2" placeholder="Any specific requests or reference image link..." style="resize:vertical"></textarea></div>
+        <button class="btn-book" id="bk-btn">Confirm Booking</button>
+      </div>
+      <div class="bk-ok" id="bk-ok">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="20" stroke="var(--gold)" stroke-width="1.5"/><path d="M12 21L18 27L30 15" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Booking Confirmed!</h3>
+        <p id="bk-ok-msg">We'll WhatsApp you shortly to confirm your slot.</p>
+        <button class="btn-book" style="margin-top:1.4rem" onclick="resetBk()">Book Another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="ct-grid">
+    <div class="rev-l">
+      <span class="s-lbl">Find Us</span>
+      <h2 class="s-ttl">Visit <em>Us</em></h2>
+      <div class="divid"></div>
+      <div class="ct-items">
+        <div class="ct-item">
+          <div class="ct-ico">📍</div>
+          <div><div class="ct-lbl">Address</div><div class="ct-val">Dakoha Rd, Near Connect Broadband Office<br>Dakoha, Rama Mandi, Jalandhar, Punjab 144005</div></div>
+        </div>
+        <div class="ct-item">
+          <div class="ct-ico">📞</div>
+          <div><div class="ct-lbl">Phone</div><div class="ct-val"><a href="tel:+918427497391">+91 84274 97391</a></div></div>
+        </div>
+        <div class="ct-item">
+          <div class="ct-ico">🕐</div>
+          <div><div class="ct-lbl">Hours</div><div class="ct-val">Mon – Sat: 9:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 6:00 PM</div></div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a href="tel:+918427497391" class="btn-act btn-call">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          Call Now
+        </a>
+        <a href="https://maps.app.goo.gl/PJJ3JvCx6RJeqTeUA" target="_blank" class="btn-act btn-dir">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Get Directions
+        </a>
+        <a href="https://wa.me/918427497391?text=Hi!%20I%20want%20to%20book%20at%20Snap%20%26%20Style." target="_blank" class="btn-act btn-wa2">
+          <svg width="14" height="14" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="map-w rev-r">
+      <iframe src="https://maps.google.com/maps?q=Dakoha+Rd+near+connect+broadband+Rama+Mandi+Jalandhar+Punjab+144005&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOCIAL ═══ -->
+<div id="social">
+  <span class="s-lbl" style="display:block;text-align:center;margin-bottom:.5rem">Follow Our Journey</span>
+  <h3 class="soc-ttl">Stay <em style="font-style:italic;color:var(--gold)">Inspired</em></h3>
+  <p class="soc-sub">Follow us on Instagram for daily transformations, tips, and behind-the-scenes magic.</p>
+  <div class="soc-btns">
+    <a href="https://www.instagram.com/snapandstyle___" target="_blank" class="soc-btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/240px-Instagram_icon.png" alt="Instagram"/>
+      @snapandstyle___
+    </a>
+    <a href="https://wa.me/918427497391" target="_blank" class="soc-btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/240px-WhatsApp.svg.png" alt="WhatsApp"/>
+      Chat on WhatsApp
+    </a>
+    <a href="https://maps.app.goo.gl/PJJ3JvCx6RJeqTeUA" target="_blank" class="soc-btn">
+      <span style="font-size:1rem">⭐</span> Leave a Google Review
+    </a>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft-g">
+    <div class="ft-brand">
+      <span class="ft-logo">Snap & Style</span>
+      <p>Jalandhar's premier unisex hair studio. Where every appointment is a luxury experience.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <address>Dakoha Rd, Near Connect Broadband<br>Dakoha, Rama Mandi<br>Jalandhar, Punjab 144005<br><br><a href="tel:+918427497391" style="color:var(--gold);text-decoration:none">+91 84274 97391</a><br><br>Mon–Sat: 9 AM – 8 PM<br>Sunday: 10 AM – 6 PM</address>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2025 <span>Snap & Style</span> · All rights reserved</p>
+    <p>Built for Jalandhar's finest salon</p>
+  </div>
+</footer>
+
+<!-- ═══ FLOATS ═══ -->
+<div id="floats">
+  <a href="https://wa.me/918427497391?text=Hi!%20I%20want%20to%20book%20at%20Snap%20%26%20Style." target="_blank" class="fab fab-wa" title="WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/240px-WhatsApp.svg.png" alt="WhatsApp"/>
+  </a>
+  <button class="fab fab-ai" id="fab-ai" title="AI Assistant" aria-label="Open AI Chat">
+    <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+
+<!-- ═══ CHAT ═══ -->
+<div id="chat-w">
+  <div class="ch-hd">
+    <div><h4>Snap &amp; Style AI</h4><small>Powered by Claude · Replies instantly</small></div>
+    <button class="ch-x" id="ch-x">✕</button>
+  </div>
+  <div class="ch-msgs" id="ch-msgs">
+    <div class="cm bot">👋 Welcome to Snap &amp; Style! I can help you book, answer service questions, share pricing, or connect you directly with our team. How can I help?</div>
+  </div>
+  <div class="ch-inp">
+    <input type="text" id="ch-in" placeholder="Ask anything..." autocomplete="off"/>
+    <button class="ch-snd" id="ch-snd">➤</button>
+  </div>
+  <div class="ch-ctas">
+    <a href="tel:+918427497391" class="ch-c ccc">
+      <svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg> Call
+    </a>
+    <a href="https://wa.me/918427497391" target="_blank" class="ch-c ccw">
+      <svg width="11" height="11" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> WhatsApp
+    </a>
+    <a href="sms:+918427497391?body=Hi%20Snap%20%26%20Style%2C%20I%20want%20to%20book." class="ch-c ccs">💬 SMS</a>
+  </div>
+</div>
+
+<!-- ═══ ADMIN ═══ -->
+<button id="adm-tog" onclick="openAdm()">⚙ Admin</button>
+<div id="adm-pan">
+  <div class="adm-box">
+    <div class="adm-hd"><h3>Snap &amp; Style — Dashboard</h3><button class="adm-x" onclick="closeAdm()">✕</button></div>
+    <div class="adm-body">
+      <div id="adm-login">
+        <div class="adm-login">
+          <h3 style="font-family:var(--fd);font-size:1.25rem;font-weight:300;color:var(--gold);text-align:center;margin-bottom:.8rem">Admin Login</h3>
+          <input type="password" id="adm-pw" placeholder="Enter password" onkeydown="if(event.key==='Enter')chkAdm()"/>
+          <button onclick="chkAdm()">Login</button>
+          <p style="font-size:.7rem;color:var(--text-mut);text-align:center">Default password: admin123</p>
+        </div>
+      </div>
+      <div id="adm-dash" style="display:none">
+        <div class="adm-stats" id="adm-stats"></div>
+        <div style="overflow-x:auto">
+          <table class="bk-tbl"><thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Time</th><th>Notes</th><th>Status</th></tr></thead>
+          <tbody id="bk-tbody"></tbody></table>
+          <p id="no-bk" style="text-align:center;color:var(--text-mut);padding:2rem;font-size:.84rem;display:none">No bookings yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══ INLINE THREE.JS PARTICLE HERO ══
+(function(){
+// Minimal Three.js clone — pure canvas 2D particles (no CDN dependency)
+const canvas = document.getElementById('hc');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+const COUNT = () => window.innerWidth < 768 ? 80 : 180;
+const GOLD = ['rgba(201,169,110,', 'rgba(232,213,163,', 'rgba(160,120,64,', 'rgba(245,230,195,'];
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function mkPts(){
+  pts = [];
+  const n = COUNT();
+  for(let i=0;i<n;i++){
+    pts.push({
+      x: Math.random()*W, y: Math.random()*H,
+      vx: (Math.random()-.5)*.25, vy: (Math.random()-.5)*.18,
+      r: Math.random()*1.8+.4,
+      a: Math.random(), da: .003+Math.random()*.004,
+      c: GOLD[Math.floor(Math.random()*GOLD.length)],
+      phase: Math.random()*Math.PI*2
+    });
+  }
+}
+mkPts();
+
+let mx=W/2, my=H/2;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+
+let t=0;
+function draw(){
+  requestAnimationFrame(draw);
+  ctx.clearRect(0,0,W,H);
+  t+=.008;
+  pts.forEach(p=>{
+    // subtle mouse parallax
+    const dx=(mx-W/2)*-.0012, dy=(my-H/2)*-.0008;
+    p.x += p.vx + dx;
+    p.y += p.vy + dy + Math.sin(t+p.phase)*.12;
+    if(p.x<-5)p.x=W+5; if(p.x>W+5)p.x=-5;
+    if(p.y<-5)p.y=H+5; if(p.y>H+5)p.y=-5;
+    p.a += p.da; if(p.a>1||p.a<0) p.da*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = p.c + Math.min(p.a*.9,.85)+')';
+    ctx.fill();
+  });
+  // Connect nearby particles
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<90){
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x,pts[i].y);
+        ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle='rgba(201,169,110,'+((.06*(1-d/90)))+')';
+        ctx.lineWidth=.6;
+        ctx.stroke();
+      }
+    }
+  }
+}
+draw();
+window.addEventListener('resize',()=>{resize();mkPts();});
+})();
+
+// ══ CURSOR ══
+const cur=document.getElementById('cur'), curR=document.getElementById('cur-r');
+let mx2=0,my2=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx2=e.clientX;my2=e.clientY;cur.style.left=mx2+'px';cur.style.top=my2+'px';});
+(function tick(){rx+=(mx2-rx)*.1;ry+=(my2-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(tick);})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='50px';curR.style.height='50px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='36px';curR.style.height='36px';});
+});
+
+// ══ NAV SCROLL ══
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+
+// ══ HAMBURGER ══
+document.getElementById('hbg').addEventListener('click',()=>document.getElementById('nav-links').classList.toggle('open'));
+
+// ══ THEME ══
+document.querySelectorAll('.t-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.body.dataset.theme=b.dataset.t;
+  document.querySelectorAll('.t-btn').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  localStorage.setItem('sns-t',b.dataset.t);
+}));
+const st=localStorage.getItem('sns-t');
+if(st){document.body.dataset.theme=st;document.querySelectorAll('.t-btn').forEach(b=>b.classList.toggle('on',b.dataset.t===st));}
+
+// ══ SCROLL REVEAL ══
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(el=>io.observe(el));
+
+// ══ COUNTER ══
+const cio=new IntersectionObserver(entries=>{entries.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target, target=parseInt(el.dataset.count), suf=el.dataset.count.replace(/\d/g,'');
+  let cur=0,step=Math.max(1,Math.ceil(target/50));
+  const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=cur+(el.dataset.count.includes('+')? '+':'');if(cur>=target)clearInterval(t);},25);
+  cio.unobserve(el);
+});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// ══ BOOKING ══
+const SLOTS=['9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','12:30 PM','2:00 PM','2:30 PM','3:00 PM','3:30 PM','4:00 PM','4:30 PM','5:00 PM','5:30 PM'];
+let bookings=JSON.parse(localStorage.getItem('sns-bk')||'[]'), selSlot=null;
+const dtIn=document.getElementById('bk-dt');
+const tday=new Date(); tday.setDate(tday.getDate()+1);
+dtIn.min=tday.toISOString().split('T')[0];
+
+function renderSlots(date){
+  const g=document.getElementById('slots-g'); g.innerHTML='';
+  const booked=bookings.filter(b=>b.date===date).map(b=>b.time);
+  selSlot=null;
+  SLOTS.forEach(s=>{
+    const el=document.createElement('div');
+    el.className='slot'+(booked.includes(s)?' booked':'');
+    el.textContent=s;
+    if(!booked.includes(s)) el.addEventListener('click',()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');selSlot=s;});
+    g.appendChild(el);
+  });
+}
+dtIn.addEventListener('change',()=>renderSlots(dtIn.value));
+renderSlots(tday.toISOString().split('T')[0]);
+
+document.getElementById('bk-btn').addEventListener('click',()=>{
+  const name=document.getElementById('bk-name').value.trim();
+  const ph=document.getElementById('bk-ph').value.trim();
+  const svc=document.getElementById('bk-svc').value;
+  const dt=dtIn.value, note=document.getElementById('bk-note').value.trim();
+  if(!name)return alert('Please enter your name.');
+  if(ph.length<10)return alert('Please enter a valid phone number.');
+  if(!svc)return alert('Please select a service.');
+  if(!dt)return alert('Please select a date.');
+  if(!selSlot)return alert('Please select a time slot.');
+  const bk={id:Date.now(),name,ph,svc,date:dt,time:selSlot,note,status:'Confirmed',ts:new Date().toISOString()};
+  bookings.push(bk); localStorage.setItem('sns-bk',JSON.stringify(bookings));
+  document.getElementById('bk-ok-msg').textContent=`Thank you ${name}! Your ${svc} appointment is confirmed for ${dt} at ${selSlot}. We'll WhatsApp you at ${ph}.`;
+  document.getElementById('bk-form-w').style.display='none';
+  document.getElementById('bk-ok').classList.add('show');
+  setTimeout(()=>{
+    const msg=encodeURIComponent(`Hi! Booking confirmed at Snap & Style.\nName: ${name}\nService: ${svc}\nDate: ${dt}\nTime: ${selSlot}\nPhone: ${ph}`);
+    window.open(`https://wa.me/918427497391?text=${msg}`,'_blank');
+  },700);
+});
+function resetBk(){
+  document.getElementById('bk-name').value='';
+  document.getElementById('bk-ph').value='';
+  document.getElementById('bk-svc').value='';
+  document.getElementById('bk-note').value='';
+  selSlot=null;
+  document.getElementById('bk-form-w').style.display='block';
+  document.getElementById('bk-ok').classList.remove('show');
+  renderSlots(dtIn.value);
+}
+
+// ══ AI CHAT ══
+const chatW=document.getElementById('chat-w');
+document.getElementById('fab-ai').addEventListener('click',()=>chatW.classList.toggle('open'));
+document.getElementById('ch-x').addEventListener('click',()=>chatW.classList.remove('open'));
+const chIn=document.getElementById('ch-in'), chMsgs=document.getElementById('ch-msgs');
+const CTX=`You are the AI assistant for Snap & Style, a premium unisex hair studio in Jalandhar, Punjab, India.
+Details: Address: Dakoha Rd, Near Connect Broadband, Dakoha, Rama Mandi, Jalandhar, Punjab 144005. Phone: +91 84274 97391. Hours: Mon-Sat 9AM-8PM, Sunday 10AM-6PM. Instagram: @snapandstyle___
+Services & starting prices: Precision Haircut ₹200, Hair Coloring ₹800, Hair Smoothening/Keratin ₹1500, Bridal ₹3000, Deep Conditioning Spa ₹500, Hair Extensions ₹2000, Blowout & Styling, Scalp Treatment.
+For bookings: direct to booking form on this page or WhatsApp +91 84274 97391. For calls: +91 84274 97391. Keep replies to 2-3 sentences max, warm and professional. Same language as user.`;
+let hist=[];
+async function sendChat(msg){
+  if(!msg.trim())return;
+  addMsg(msg,'user'); chIn.value='';
+  const t=addMsg('...','bot think');
+  hist.push({role:'user',content:msg});
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,system:CTX,messages:hist.slice(-8)})});
+    const d=await r.json();
+    const rep=d.content?.[0]?.text||'Please call us at +91 84274 97391!';
+    t.textContent=rep; t.classList.remove('think');
+    hist.push({role:'assistant',content:rep});
+  }catch{t.textContent='Connection error. Call +91 84274 97391 or WhatsApp us!';t.classList.remove('think');}
+  chMsgs.scrollTop=chMsgs.scrollHeight;
+}
+function addMsg(txt,cls){const d=document.createElement('div');d.className='cm '+cls;d.textContent=txt;chMsgs.appendChild(d);chMsgs.scrollTop=chMsgs.scrollHeight;return d;}
+document.getElementById('ch-snd').addEventListener('click',()=>sendChat(chIn.value));
+chIn.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat(chIn.value);});
+
+// ══ ADMIN ══
+function openAdm(){document.getElementById('adm-pan').classList.add('open');}
+function closeAdm(){document.getElementById('adm-pan').classList.remove('open');}
+function chkAdm(){
+  if(['admin123','snapstyle2025'].includes(document.getElementById('adm-pw').value)){
+    document.getElementById('adm-login').style.display='none';
+    document.getElementById('adm-dash').style.display='block';
+    renderDash();
+  } else alert('Wrong password.');
+}
+function renderDash(){
+  const bs=JSON.parse(localStorage.getItem('sns-bk')||'[]');
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('adm-stats').innerHTML=`<div class="adm-st"><div class="n">${bs.length}</div><div class="l">Total Bookings</div></div><div class="adm-st"><div class="n">${bs.filter(b=>b.date===today).length}</div><div class="l">Today</div></div><div class="adm-st"><div class="n">${bs.filter(b=>b.date>=today).length}</div><div class="l">Upcoming</div></div>`;
+  const tb=document.getElementById('bk-tbody'), nb=document.getElementById('no-bk');
+  if(!bs.length){nb.style.display='block';tb.innerHTML='';return;}
+  nb.style.display='none';
+  tb.innerHTML=bs.sort((a,b)=>new Date(b.ts)-new Date(a.ts)).map(b=>`<tr><td>${b.name}</td><td><a href="tel:${b.ph}" style="color:var(--gold)">${b.ph}</a></td><td>${b.svc}</td><td>${b.date}</td><td>${b.time}</td><td>${b.note||'—'}</td><td><span class="sb sc">${b.status}</span></td></tr>`).join('');
+}
+document.getElementById('adm-pan').addEventListener('click',function(e){if(e.target===this)closeAdm();});
+</script>
+</body>
+</html>
